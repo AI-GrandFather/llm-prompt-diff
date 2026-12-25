@@ -15,8 +15,8 @@
     "./report-html": "./src/report-html.mjs"
   },
   "bin": {
-    "llm-prompt-diff": "./bin/prompt-diff.mjs",
-    "prompt-diff": "./bin/prompt-diff.mjs"
+    "llm-prompt-diff": "bin/prompt-diff.mjs",
+    "prompt-diff": "bin/prompt-diff.mjs"
   },
   "files": [
     "bin/",
@@ -49,7 +49,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AI-GrandFather/llm-prompt-diff.git"
+    "url": "git+https://github.com/AI-GrandFather/llm-prompt-diff.git"
   },
   "homepage": "https://github.com/AI-GrandFather/llm-prompt-diff#readme",
   "bugs": {

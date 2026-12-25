@@ -60,7 +60,9 @@ npx github:AI-GrandFather/llm-prompt-diff run ./evals/eval-suite.json --mode rep
 | `prompt-diff run <suite.json> [opts]` | Run an eval suite (`--mode replay\|record\|live\|mock`, `--out`, `--html`, `--tag`, `--case`) |
 | `prompt-diff compare <base.json> <head.json>` | Compare two saved run snapshots (`--html`, `--fail-on-regression`, `--max-cost-increase-pct`) |
 | `prompt-diff git-diff <base-ref> <head-ref> --suite <path>` | Load and diff a suite across two Git refs via `git show` |
-| `prompt-diff models` | Print the built-in model token pricing table |
+| `prompt-diff models` | Print the built-in model token pricing table and the date it was checked |
+
+Prices change often. Pass `--pricing prices.json` to any command to use your own, in US dollars per million tokens: `{"my-model": {"input": 1, "output": 4}}`.
 
 ### CI Gate Example
 
