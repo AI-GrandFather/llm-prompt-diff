@@ -3,6 +3,7 @@
 [![CI](https://github.com/AI-GrandFather/llm-prompt-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-GrandFather/llm-prompt-diff/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
+[![npm](https://img.shields.io/npm/v/llm-prompt-diff)](https://www.npmjs.com/package/llm-prompt-diff)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
 
 **Git-native prompt & AI-agent regression runner with $0 offline VCR cassette replay, token-cost profiling, deterministic assertions, and interactive HTML diff reports.**
@@ -16,7 +17,7 @@ Zero external npm dependencies. Pure ESM Node.js (20+). No paid eval SaaS, no LL
 Run it without cloning or installing (Node.js 20 or newer):
 
 ```bash
-npx github:AI-GrandFather/llm-prompt-diff run support-agent-suite.json --mode replay
+npx llm-prompt-diff run support-agent-suite.json --mode replay
 ```
 
 [What changed in the latest version](CHANGELOG.md)
@@ -46,8 +47,8 @@ node bin/prompt-diff.mjs run examples/support-agent-suite.json --mode replay --h
 Or scaffold a new suite in your own repository:
 
 ```bash
-npx github:AI-GrandFather/llm-prompt-diff init ./evals
-npx github:AI-GrandFather/llm-prompt-diff run ./evals/eval-suite.json --mode replay
+npx llm-prompt-diff init ./evals
+npx llm-prompt-diff run ./evals/eval-suite.json --mode replay
 ```
 
 ---
