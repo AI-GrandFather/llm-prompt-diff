@@ -44,10 +44,7 @@
     "ci-cd",
     "zero-dependency"
   ],
-  "author": {
-    "name": "Mian Muhammad Athar",
-    "url": "https://atharbuilds.com"
-  },
+  "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
   "license": "MIT",
   "repository": {
     "type": "git",

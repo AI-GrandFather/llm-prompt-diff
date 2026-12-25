@@ -1,5 +1,10 @@
 # llm-prompt-diff
 
+[![CI](https://github.com/AI-GrandFather/llm-prompt-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-GrandFather/llm-prompt-diff/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
+
 **Git-native prompt & AI-agent regression runner with $0 offline VCR cassette replay, token-cost profiling, deterministic assertions, and interactive HTML diff reports.**
 
 Zero external npm dependencies. Pure ESM Node.js (20+). No paid eval SaaS, no LLM-as-a-judge API bills in CI.
