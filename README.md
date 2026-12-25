@@ -11,6 +11,16 @@ Zero external npm dependencies. Pure ESM Node.js (20+). No paid eval SaaS, no LL
 
 ---
 
+![Terminal demo of llm-prompt-diff](docs/demo.svg)
+
+Run it without cloning or installing (Node.js 20 or newer):
+
+```bash
+npx github:AI-GrandFather/llm-prompt-diff run support-agent-suite.json --mode replay
+```
+
+[What changed in the latest version](CHANGELOG.md)
+
 ## Why This Exists
 
 Prompt edits break production agents silently: a two-line tweak to your system prompt inflates output tokens by 40%, drops a required JSON field, triggers a forbidden tool call, or introduces generic AI filler.
@@ -36,8 +46,8 @@ node bin/prompt-diff.mjs run examples/support-agent-suite.json --mode replay --h
 Or scaffold a new suite in your own repository:
 
 ```bash
-npx llm-prompt-diff init ./evals
-npx llm-prompt-diff run ./evals/eval-suite.json --mode replay
+npx github:AI-GrandFather/llm-prompt-diff init ./evals
+npx github:AI-GrandFather/llm-prompt-diff run ./evals/eval-suite.json --mode replay
 ```
 
 ---

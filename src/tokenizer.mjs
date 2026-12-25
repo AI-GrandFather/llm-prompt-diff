@@ -3,43 +3,87 @@
  * multi-provider LLM cost calculator.
  */
 
-/**
- * Pricing in USD per 1,000,000 tokens (input / output).
- * Local Ollama and mock models are $0.
- */
-export const MODEL_PRICING = Object.freeze({
-  // Anthropic
-  "claude-opus-4-5": { input: 15.0, output: 75.0, provider: "anthropic" },
-  "claude-sonnet-4-5": { input: 3.0, output: 15.0, provider: "anthropic" },
-  "claude-haiku-4-5": { input: 0.8, output: 4.0, provider: "anthropic" },
-  "claude-3-7-sonnet": { input: 3.0, output: 15.0, provider: "anthropic" },
-  "claude-3-5-sonnet": { input: 3.0, output: 15.0, provider: "anthropic" },
-  "claude-3-5-haiku": { input: 0.8, output: 4.0, provider: "anthropic" },
+/** Date the table below was last checked. Prices change: pass --pricing to override them. */
+export const PRICING_UPDATED = "2026-12-26";
 
-  // OpenAI
-  "gpt-4.1": { input: 2.0, output: 8.0, provider: "openai" },
+/**
+ * Standard list price in USD per 1,000,000 tokens (input / output).
+ * Excludes caching, batch, regional and long-prompt rates; claude-haiku-5-5 is the rate for
+ * prompts up to 100,000 tokens. Sources: provider pricing pages and https://models.dev.
+ */
+export const MODEL_PRICING = {
+  // anthropic
+  "claude-fable-5-2": { input: 8, output: 40, provider: "anthropic" },
+  "claude-fable-5-1": { input: 10, output: 50, provider: "anthropic" },
+  "claude-fable-5": { input: 10, output: 50, provider: "anthropic" },
+  "claude-opus-5-6": { input: 4, output: 20, provider: "anthropic" },
+  "claude-opus-5-5": { input: 4, output: 20, provider: "anthropic" },
+  "claude-opus-5": { input: 5, output: 25, provider: "anthropic" },
+  "claude-opus-4-8": { input: 5, output: 25, provider: "anthropic" },
+  "claude-opus-4-7": { input: 5, output: 25, provider: "anthropic" },
+  "claude-opus-4-6": { input: 5, output: 25, provider: "anthropic" },
+  "claude-opus-4-5": { input: 5, output: 25, provider: "anthropic" },
+  "claude-sonnet-5-6": { input: 2, output: 10, provider: "anthropic" },
+  "claude-sonnet-5-5": { input: 2, output: 10, provider: "anthropic" },
+  "claude-sonnet-5": { input: 2, output: 10, provider: "anthropic" },
+  "claude-sonnet-4-6": { input: 3, output: 15, provider: "anthropic" },
+  "claude-sonnet-4-5": { input: 3, output: 15, provider: "anthropic" },
+  "claude-haiku-5-5": { input: 0.1, output: 0.5, provider: "anthropic" },
+  "claude-haiku-4-5": { input: 1, output: 5, provider: "anthropic" },
+  // openai
+  "gpt-6.3-astra": { input: 8, output: 40, provider: "openai" },
+  "gpt-6.2-astra": { input: 8, output: 40, provider: "openai" },
+  "gpt-6-astra": { input: 10, output: 50, provider: "openai" },
+  "gpt-6.2-sol": { input: 2, output: 10, provider: "openai" },
+  "gpt-6.1-sol": { input: 2, output: 10, provider: "openai" },
+  "gpt-6-sol": { input: 2, output: 10, provider: "openai" },
+  "gpt-6.1-terra": { input: 1, output: 5, provider: "openai" },
+  "gpt-6-luna": { input: 0.1, output: 0.5, provider: "openai" },
+  "gpt-5.6-sol": { input: 5, output: 30, provider: "openai" },
+  "gpt-5.6-terra": { input: 2, output: 12, provider: "openai" },
+  "gpt-5.6-luna": { input: 0.2, output: 1.2, provider: "openai" },
+  "gpt-5.6": { input: 5, output: 30, provider: "openai" },
+  "gpt-4.1": { input: 2, output: 8, provider: "openai" },
   "gpt-4.1-mini": { input: 0.4, output: 1.6, provider: "openai" },
   "gpt-4.1-nano": { input: 0.1, output: 0.4, provider: "openai" },
-  "gpt-4o": { input: 2.5, output: 10.0, provider: "openai" },
-  "gpt-4o-mini": { input: 0.15, output: 0.6, provider: "openai" },
-  "o3": { input: 2.0, output: 8.0, provider: "openai" },
+  "o3": { input: 2, output: 8, provider: "openai" },
   "o3-mini": { input: 1.1, output: 4.4, provider: "openai" },
   "o4-mini": { input: 1.1, output: 4.4, provider: "openai" },
-
-  // Google Gemini
-  "gemini-2.5-pro": { input: 1.25, output: 10.0, provider: "google" },
-  "gemini-2.5-flash": { input: 0.15, output: 0.6, provider: "google" },
-  "gemini-2.0-flash": { input: 0.1, output: 0.4, provider: "google" },
-
-  // xAI Grok
-  "grok-3": { input: 3.0, output: 15.0, provider: "xai" },
-  "grok-3-mini": { input: 0.3, output: 0.5, provider: "xai" },
-  "grok-2": { input: 2.0, output: 10.0, provider: "xai" },
+  "gpt-4o": { input: 2.5, output: 10, provider: "openai" },
+  "gpt-4o-mini": { input: 0.15, output: 0.6, provider: "openai" },
+  // google
+  "gemini-helium": { input: 1.5, output: 7.5, provider: "google" },
+  "gemini-4-neon": { input: 3, output: 15, provider: "google" },
+  "gemini-4-hydrogen": { input: 1.5, output: 7.5, provider: "google" },
+  "gemini-4-carbon": { input: 4, output: 20, provider: "google" },
+  "gemini-4-argon": { input: 4, output: 20, provider: "google" },
+  "gemini-3.8-flash": { input: 1.5, output: 7.5, provider: "google" },
+  "gemini-3.5-flash-lite": { input: 0.3, output: 2.5, provider: "google" },
+  "gemini-3.1-flash-lite": { input: 0.25, output: 1.5, provider: "google" },
+  "gemini-2.5-pro": { input: 1.5, output: 7.5, provider: "google" },
+  "gemini-2.5-flash": { input: 0.3, output: 2.5, provider: "google" },
+  // xai
+  "grok-4.7": { input: 2, output: 6, provider: "xai" },
+  "grok-4.6": { input: 2, output: 6, provider: "xai" },
+  "grok-4.5": { input: 2, output: 6, provider: "xai" },
+  "grok-4.3": { input: 1.25, output: 2.5, provider: "xai" },
 
   // Local Ollama & Mock ($0)
   "ollama": { input: 0.0, output: 0.0, provider: "ollama" },
   "mock": { input: 0.0, output: 0.0, provider: "mock" },
-});
+};
+
+/**
+ * Add or replace prices, e.g. { "my-model": { "input": 1, "output": 4 } }.
+ */
+export function overridePricing(table) {
+  for (const [name, price] of Object.entries(table)) {
+    if (!Number.isFinite(price?.input) || !Number.isFinite(price?.output)) {
+      throw new Error(`Invalid price for "${name}": expected numeric "input" and "output"`);
+    }
+    MODEL_PRICING[name.toLowerCase()] = { provider: "custom", ...price };
+  }
+}
 
 const LOCAL_PREFIXES = ["ollama/", "ollama:", "llama", "qwen", "mistral", "phi", "gemma", "deepseek-r1:", "codellama", "mock"];
 

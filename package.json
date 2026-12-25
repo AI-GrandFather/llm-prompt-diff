@@ -1,6 +1,6 @@
 {
   "name": "llm-prompt-diff",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Git-native LLM prompt & AI-agent regression runner with $0 offline VCR cassette replay, token-cost profiling, deterministic assertions, and interactive HTML diff reports.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -23,7 +23,8 @@
     "src/",
     "examples/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "node test/run.mjs",

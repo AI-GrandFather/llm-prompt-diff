@@ -11,7 +11,7 @@ import { CassetteStore } from "../src/cassette.mjs";
 import { compareGitRefs, compareSnapshots } from "../src/diff.mjs";
 import { renderDiffHtml, renderRunHtml } from "../src/report-html.mjs";
 import { loadSuite, normalizeCaseRequest, runSuite } from "../src/runner.mjs";
-import { formatUsd, listModels } from "../src/tokenizer.mjs";
+import { formatUsd, listModels, overridePricing, PRICING_UPDATED } from "../src/tokenizer.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PKG = JSON.parse(readFileSync(resolve(__dirname, "../package.json"), "utf8"));
@@ -34,6 +34,7 @@ Commands:
   models                     Print built-in model token pricing table
 
 Options:
+  --pricing <file>           JSON price overrides, e.g. {"my-model":{"input":1,"output":4}}
   --mode <m>                 replay | record | live | mock (default: replay)
   --out <file.json>          Write JSON snapshot or diff report to file
   --html <file.html>         Write self-contained interactive HTML report
@@ -207,6 +208,10 @@ async function main() {
     return;
   }
 
+  if (flags.pricing) {
+    overridePricing(JSON.parse(readFileSync(resolve(String(flags.pricing)), "utf8")));
+  }
+
   if (command === "models") {
     const rows = listModels();
     if (flags.json) {
@@ -220,6 +225,7 @@ async function main() {
         r.name.padEnd(22) + r.provider.padEnd(13) + `$${r.inputPer1M.toFixed(2)}`.padEnd(13) + `$${r.outputPer1M.toFixed(2)}`
       );
     }
+    console.log(`\nList prices checked ${PRICING_UPDATED}. Override with --pricing <file.json>.`);
     return;
   }
 
