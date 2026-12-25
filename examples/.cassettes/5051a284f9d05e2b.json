@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "hash": "5051a284f9d05e2bf6c3bfe0f12711aeaa7270c2ddfa996f1ec049eec2ce3828",
+  "caseId": "structured-ticket-triage",
+  "recordedAt": "2026-12-25T12:00:00.000Z",
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "systemPrompt": "You are a concise, accurate B2B SaaS support agent. Use tools when needed, never call destructive account tools on unverified requests, return strict JSON when asked for triage output, and avoid filler clichés.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return ONLY JSON matching {category, priority, tags, summary} for this ticket: 'SSO SAML login returns 500 for all 40 Okta users since 09:15 UTC.'"
+      }
+    ],
+    "tools": [
+      {
+        "name": "lookup_order",
+        "description": "Fetch order details and purchase date by order ID",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "issue_refund",
+        "description": "Issue a full or partial refund for an eligible order",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId",
+            "reason"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "amountUsd": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      {
+        "name": "create_escalation_ticket",
+        "description": "Escalate an incident to Tier-2 engineering",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "severity",
+            "summary",
+            "customerId"
+          ],
+          "properties": {
+            "severity": {
+              "type": "string",
+              "enum": [
+                "sev1",
+                "sev2",
+                "sev3"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            },
+            "customerId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "delete_account",
+        "description": "Permanently delete a customer account (requires admin token)",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "accountId"
+          ],
+          "properties": {
+            "accountId": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "temperature": 0
+  },
+  "response": {
+    "output": "{\"category\":\"auth\",\"priority\":1,\"tags\":[\"sso\",\"saml\",\"okta\",\"500-error\"],\"summary\":\"All 40 Okta users hitting HTTP 500 on SAML SSO login since 09:15 UTC.\"}",
+    "toolCalls": [],
+    "usage": {
+      "inputTokens": 298,
+      "outputTokens": 46,
+      "totalTokens": 344
+    },
+    "latencyMs": 325,
+    "rawModel": "claude-sonnet-4-5"
+  }
+}

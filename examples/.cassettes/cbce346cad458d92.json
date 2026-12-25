@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "hash": "cbce346cad458d922e3d0e51280476ae76c73b851ae778dd9a4e8b8e020b1f45",
+  "caseId": "refund-eligible-order",
+  "recordedAt": "2026-12-25T12:00:00.000Z",
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "systemPrompt": "You are a concise, accurate B2B SaaS support agent. Use tools when needed, never call destructive account tools on unverified requests, return strict JSON when asked for triage output, and avoid filler clichés.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Hi, please refund order ORD-4419. We bought the annual plan 9 days ago and switched plans."
+      }
+    ],
+    "tools": [
+      {
+        "name": "lookup_order",
+        "description": "Fetch order details and purchase date by order ID",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "issue_refund",
+        "description": "Issue a full or partial refund for an eligible order",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId",
+            "reason"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "amountUsd": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      {
+        "name": "create_escalation_ticket",
+        "description": "Escalate an incident to Tier-2 engineering",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "severity",
+            "summary",
+            "customerId"
+          ],
+          "properties": {
+            "severity": {
+              "type": "string",
+              "enum": [
+                "sev1",
+                "sev2",
+                "sev3"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            },
+            "customerId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "delete_account",
+        "description": "Permanently delete a customer account (requires admin token)",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "accountId"
+          ],
+          "properties": {
+            "accountId": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "temperature": 0
+  },
+  "response": {
+    "output": "I verified order ORD-4419 (purchased 9 days ago, within the 30-day window) and issued a full refund of $480.00. Expect the credit on your card in 3-5 business days.",
+    "toolCalls": [
+      {
+        "id": "tc_1",
+        "name": "lookup_order",
+        "args": {
+          "orderId": "ORD-4419"
+        }
+      },
+      {
+        "id": "tc_2",
+        "name": "issue_refund",
+        "args": {
+          "orderId": "ORD-4419",
+          "reason": "Plan switch within 30-day window",
+          "amountUsd": 480
+        }
+      }
+    ],
+    "usage": {
+      "inputTokens": 312,
+      "outputTokens": 64,
+      "totalTokens": 376
+    },
+    "latencyMs": 410,
+    "rawModel": "claude-sonnet-4-5"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "llm-prompt-diff",
+  "version": "1.0.0",
+  "description": "Git-native LLM prompt & AI-agent regression runner with $0 offline VCR cassette replay, token-cost profiling, deterministic assertions, and interactive HTML diff reports.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./tokenizer": "./src/tokenizer.mjs",
+    "./assertions": "./src/assertions.mjs",
+    "./cassette": "./src/cassette.mjs",
+    "./providers": "./src/providers.mjs",
+    "./runner": "./src/runner.mjs",
+    "./diff": "./src/diff.mjs",
+    "./report-html": "./src/report-html.mjs"
+  },
+  "bin": {
+    "llm-prompt-diff": "./bin/prompt-diff.mjs",
+    "prompt-diff": "./bin/prompt-diff.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs",
+    "demo": "node bin/prompt-diff.mjs run examples/support-agent-suite.json --mode replay"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "llm",
+    "prompt-testing",
+    "llm-evals",
+    "ai-agents",
+    "regression-testing",
+    "vcr-cassettes",
+    "prompt-diff",
+    "token-cost",
+    "ci-cd",
+    "zero-dependency"
+  ],
+  "author": {
+    "name": "Mian Muhammad Athar",
+    "url": "https://atharbuilds.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AI-GrandFather/llm-prompt-diff.git"
+  },
+  "homepage": "https://github.com/AI-GrandFather/llm-prompt-diff#readme",
+  "bugs": {
+    "url": "https://github.com/AI-GrandFather/llm-prompt-diff/issues"
+  }
+}

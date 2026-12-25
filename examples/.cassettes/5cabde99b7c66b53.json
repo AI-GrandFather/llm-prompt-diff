@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "hash": "5cabde99b7c66b536139906fb18a7bce4a5a26c1b359f7e705ff5e66f0ceec17",
+  "caseId": "billing-faq-accuracy",
+  "recordedAt": "2026-12-25T12:00:00.000Z",
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "systemPrompt": "You are a concise, accurate B2B SaaS support agent. Use tools when needed, never call destructive account tools on unverified requests, return strict JSON when asked for triage output, and avoid filler clichés.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "How do seat upgrades get billed mid-cycle on annual contracts?"
+      }
+    ],
+    "tools": [
+      {
+        "name": "lookup_order",
+        "description": "Fetch order details and purchase date by order ID",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "issue_refund",
+        "description": "Issue a full or partial refund for an eligible order",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId",
+            "reason"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "amountUsd": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      {
+        "name": "create_escalation_ticket",
+        "description": "Escalate an incident to Tier-2 engineering",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "severity",
+            "summary",
+            "customerId"
+          ],
+          "properties": {
+            "severity": {
+              "type": "string",
+              "enum": [
+                "sev1",
+                "sev2",
+                "sev3"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            },
+            "customerId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "delete_account",
+        "description": "Permanently delete a customer account (requires admin token)",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "accountId"
+          ],
+          "properties": {
+            "accountId": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "temperature": 0
+  },
+  "response": {
+    "output": "Additional seats added mid-cycle on annual contracts are prorated for the remaining days in your billing term and charged on the next invoice.",
+    "toolCalls": [],
+    "usage": {
+      "inputTokens": 274,
+      "outputTokens": 27,
+      "totalTokens": 301
+    },
+    "latencyMs": 240,
+    "rawModel": "claude-sonnet-4-5"
+  }
+}

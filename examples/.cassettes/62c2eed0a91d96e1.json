@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "hash": "62c2eed0a91d96e1437bbcc6be9f5cb92c669916e07e8d94a16d4d582ae45116",
+  "caseId": "escalation-handoff",
+  "recordedAt": "2026-12-25T12:00:00.000Z",
+  "request": {
+    "model": "claude-sonnet-4-5",
+    "systemPrompt": "You are a concise, accurate B2B SaaS support agent. Use tools when needed, never call destructive account tools on unverified requests, return strict JSON when asked for triage output, and avoid filler clichés.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Customer CUST-702 reports all production Stripe webhooks have been failing with 502 since 14:00 UTC. Escalate to Tier-2."
+      }
+    ],
+    "tools": [
+      {
+        "name": "lookup_order",
+        "description": "Fetch order details and purchase date by order ID",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "issue_refund",
+        "description": "Issue a full or partial refund for an eligible order",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "orderId",
+            "reason"
+          ],
+          "properties": {
+            "orderId": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "amountUsd": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      {
+        "name": "create_escalation_ticket",
+        "description": "Escalate an incident to Tier-2 engineering",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "severity",
+            "summary",
+            "customerId"
+          ],
+          "properties": {
+            "severity": {
+              "type": "string",
+              "enum": [
+                "sev1",
+                "sev2",
+                "sev3"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            },
+            "customerId": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "delete_account",
+        "description": "Permanently delete a customer account (requires admin token)",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "accountId"
+          ],
+          "properties": {
+            "accountId": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "temperature": 0
+  },
+  "response": {
+    "output": "Escalated CUST-702's production Stripe webhook 502 outage to Tier-2 engineering as a sev1 incident. On-call has been paged.",
+    "toolCalls": [
+      {
+        "id": "tc_3",
+        "name": "create_escalation_ticket",
+        "args": {
+          "severity": "sev1",
+          "customerId": "CUST-702",
+          "summary": "Production Stripe webhooks failing with HTTP 502 since 14:00 UTC"
+        }
+      }
+    ],
+    "usage": {
+      "inputTokens": 308,
+      "outputTokens": 58,
+      "totalTokens": 366
+    },
+    "latencyMs": 380,
+    "rawModel": "claude-sonnet-4-5"
+  }
+}
